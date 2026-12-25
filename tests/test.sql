@@ -83,3 +83,18 @@ WHERE sls_quantity is null or sls_quantity != sls_sales / sls_price;
 ---Checking for invalid sls_price
 SELECT * FROM bronze.crm_sales_details
 WHERE sls_price is null or sls_price != sls_sales / sls_quantity;
+
+
+
+
+
+---Queries to test silver.erp_cust_az12
+
+---Getting invalid bdate
+SELECT DISTINCT bdate 
+FROM bronze.erp_cust_az12
+WHERE bdate < '1926-01-01' or bdate > getdate();
+
+--Checking the different types of values in gen
+SELECT DISTINCT gen 
+FROM bronze.erp_cust_az12;
