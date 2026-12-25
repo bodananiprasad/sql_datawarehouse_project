@@ -110,3 +110,28 @@ WHEN sls_price is null or sls_price <= 0 THEN sls_sales / NULLIF(sls_quantity,0)
 ELSE sls_price
 END AS sls_price
 FROM bronze.crm_sales_details;
+
+
+
+--- fix silver.erp_cust_az12
+
+INSERT INTO silver.erp_cust_az12(
+cid,
+bdate,
+gen) 
+
+SELECT
+CASE
+WHEN cid like 'NAS%' THEN SUBSTRING(cid,4,len(cid))
+ELSE cid
+END AS cid,
+CASE 
+WHEN bdate > getdate() or bdate < '1926-01-01' then NULL
+ELSE bdate
+END as bdate,
+CASE 
+WHEN UPPER(TRIM(gen)) in ('M','MALE') THEN 'Male'
+WHEN UPPER(TRIM(gen)) in ('F','FEMALE') THEN 'Female'
+ELSE 'n/a'
+END AS gen
+FROM bronze.erp_cust_az12;
