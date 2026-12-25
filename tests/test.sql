@@ -58,7 +58,7 @@ WHERE prd_end_dt < prd_start_dt;
 
 
 
----Queries to test silver.crm_sales_details
+---Queries to test bronze.crm_sales_details
 
 ---Checking for invalid dates for sls_order_dt
 SELECT sls_order_dt FROM bronze.crm_sales_details
@@ -88,7 +88,7 @@ WHERE sls_price is null or sls_price != sls_sales / sls_quantity;
 
 
 
----Queries to test silver.erp_cust_az12
+---Queries to test bronze.erp_cust_az12
 
 ---Getting invalid bdate
 SELECT DISTINCT bdate 
@@ -98,3 +98,12 @@ WHERE bdate < '1926-01-01' or bdate > getdate();
 --Checking the different types of values in gen
 SELECT DISTINCT gen 
 FROM bronze.erp_cust_az12;
+
+
+
+---Queries to test bronze.erp_loc_a101
+
+---lets see the types of countries
+
+SELECT DISTINCT cntry 
+FROM bronze.erp_loc_a101;
