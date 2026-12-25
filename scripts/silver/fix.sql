@@ -135,3 +135,21 @@ WHEN UPPER(TRIM(gen)) in ('F','FEMALE') THEN 'Female'
 ELSE 'n/a'
 END AS gen
 FROM bronze.erp_cust_az12;
+
+
+
+
+---fix silver.erp_loc_a101
+
+INSERT INTO silver.erp_loc_a101(
+cid,
+cntry)
+SELECT 
+REPLACE(cid,'-','') as cid,
+CASE
+WHEN TRIM(cntry) = 'DE' THEN 'Germany'
+WHEN TRIM(cntry) in ('US','USA') THEN 'United States'
+WHEN TRIM(cntry) = '' or TRIM(cntry) is NULL THEN 'n/a'
+ELSE cntry
+END AS cntry
+FROM bronze.erp_loc_a101;
