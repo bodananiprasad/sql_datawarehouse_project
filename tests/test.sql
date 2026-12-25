@@ -53,3 +53,33 @@ WHERE prd_cost is NULL;
 ---Check if the start date is less than end date
 SELECT * FROM silver.crm_prd_info 
 WHERE prd_end_dt < prd_start_dt;
+
+
+
+
+
+---Queries to test silver.crm_sales_details
+
+---Checking for invalid dates for sls_order_dt
+SELECT sls_order_dt FROM bronze.crm_sales_details
+WHERE sls_order_dt <= 0 or len(sls_order_dt) != 8 or sls_order_dt is null;
+
+---Checking for invalid dates for sls_ship_dt
+SELECT sls_ship_dt FROM bronze.crm_sales_details
+WHERE sls_ship_dt <= 0 or Len(sls_ship_dt) != 8 or sls_ship_dt is null;
+
+---Checking for invalid dates for sls_due_dt
+SELECT sls_due_dt FROM bronze.crm_sales_details
+WHERE sls_due_dt <= 0 or len(sls_due_dt) != 8 or sls_due_dt is null;
+
+---Checking for invalid sls_sales 
+SELECT * FROM bronze.crm_sales_details
+WHERE sls_sales is null or sls_sales != sls_quantity * sls_price;
+
+---Checking for invalid sls_quantity
+SELECT * FROM bronze.crm_sales_details
+WHERE sls_quantity is null or sls_quantity != sls_sales / sls_price;
+
+---Checking for invalid sls_price
+SELECT * FROM bronze.crm_sales_details
+WHERE sls_price is null or sls_price != sls_sales / sls_quantity;
