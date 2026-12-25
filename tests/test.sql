@@ -107,3 +107,22 @@ FROM bronze.erp_cust_az12;
 
 SELECT DISTINCT cntry 
 FROM bronze.erp_loc_a101;
+
+
+
+---Queries to test bronze.erp_px_cat_g1v2
+
+---get distinct cat
+
+SELECT DISTINCT cat 
+FROM bronze.erp_px_cat_g1v2;
+
+---get distinct subcat
+
+SELECT DISTINCT subcat 
+FROM bronze.erp_px_cat_g1v2;
+
+---get distinct maintenance
+
+SELECT DISTINCT maintenance 
+FROM bronze.erp_px_cat_g1v2;
